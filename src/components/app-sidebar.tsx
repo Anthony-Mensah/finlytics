@@ -82,20 +82,44 @@ export function AppSidebar() {
           isMobile ? "bg-background opacity-100" : "bg-sidebar",
         )}
       >
-        
         {/* Header with Logo */}
         <SidebarHeader className="group-data-[state=collapsed]:hidden">
-          <div className="flex items-center gap-2 px-4 py-4">
-            <div className="bg-primary text-primary-foreground p-2 rounded-xl shrink-0 shadow-lg shadow-primary/20">
-              <Wallet size={20} strokeWidth={2.5} />
+          <div className="flex items-center gap-2 px-2 py-4">
+            {/* Custom SVG Logo Container */}
+            <div className="bg-primary text-primary-foreground p-2 rounded-xl shrink-0 shadow-lg shadow-primary/20 flex items-center justify-center">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="text-primary-foreground"
+              >
+                <path
+                  d="M12 3V21M12 3L5 10M12 3L19 10"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="opacity-50"
+                />
+                <path
+                  d="M4 20L9 15L13 19L20 12"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
+
             {!isCollapsed && (
               <div className="flex flex-col">
-                <span className="font-bold text-xl tracking-wide">
-                  FINLYTICS
+                <span className="font-bold text-xl tracking-tighter leading-none">
+                  FIN<span className="text-primary">LYTICS</span>
                 </span>
-                <span className="text-xs text-muted-foreground">
-                  Financial Dashboard
+                <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-medium mt-1">
+                  Intelligent Finance
                 </span>
               </div>
             )}
@@ -168,9 +192,11 @@ export function AppSidebar() {
                       <p className="text-xs text-muted-foreground mb-2">
                         View your financial summary
                       </p>
-                      <Button size="sm" className="w-full text-xs h-7">
-                        View Report
-                      </Button>
+                      <Link href={"/report"}>
+                        <Button size="sm" className="w-full text-xs h-7">
+                          View Report
+                        </Button>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -217,10 +243,12 @@ export function AppSidebar() {
                 >
                   <DropdownMenuLabel>My Account</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>
-                    <User className="mr-2 h-4 w-4" />
-                    <span>Profile</span>
-                  </DropdownMenuItem>
+                  <Link href={"/profile"}>
+                    <DropdownMenuItem>
+                      <User className="mr-2 h-4 w-4" />
+                      <span>Profile</span>
+                    </DropdownMenuItem>
+                  </Link>
                   <DropdownMenuItem
                     onClick={() =>
                       setTheme(theme === "dark" ? "light" : "dark")

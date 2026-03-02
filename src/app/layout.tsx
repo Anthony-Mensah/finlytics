@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -13,9 +12,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Fin Dash",
-  description: "Modern Financial Dashboard",
+export const metadata = {
+  title: "FINLYTICS | Financial Dashboard",
+  description: "Advanced wealth management and analytics.",
+  icons: {
+    icon: "/icon.svg", // Standard
+    shortcut: "/icon.svg",
+    apple: "/icon.svg", // For users who save your site to their iPhone home screen
+  },
 };
 
 export default function RootLayout({

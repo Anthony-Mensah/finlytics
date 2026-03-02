@@ -82,7 +82,7 @@ export function TransactionRow({ tx }: { tx: Transaction }) {
         }`}
       >
         <div className="flex flex-col items-end leading-none">
-          <span className="text-base">
+          <span className="text-base font-mono">
             {isIncome ? "+" : "-"}$
             {tx.amount.toLocaleString(undefined, {
               minimumFractionDigits: 2,

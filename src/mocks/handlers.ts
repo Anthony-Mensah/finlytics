@@ -5,6 +5,7 @@ import {
   generateSummary,
   generateTransactions,
 } from "@/lib/data-factory";
+import { generateWallets } from "@/lib/wallet-factory";
 
 export const handlers = [
   // When we fetch '/api/growth', return the 12-month data
@@ -28,5 +29,10 @@ export const handlers = [
   http.get("/api/assets", async () => {
     await delay(600);
     return HttpResponse.json(generateAssetAllocation());
+  }),
+
+  http.get("/api/wallets", async () => {
+    await delay(400);
+    return HttpResponse.json(generateWallets(4));
   }),
 ];

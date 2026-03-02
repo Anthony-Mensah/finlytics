@@ -3,11 +3,12 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowUpRight, ArrowDownLeft, DollarSign } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import {
   NetWorthChart,
   SpendingPieChart,
 } from "@/components/dashboard/dashboard-charts";
+import Link from "next/link";
+import { StatCard } from "@/components/stat-card";
 
 export default function Dashboard() {
   // Fetching from your MSW handlers
@@ -117,9 +118,11 @@ export default function Dashboard() {
         <Card className="lg:col-span-4 bg-card/50">
           <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Recent Activity</CardTitle>
-            <Button variant="outline" size="sm">
-              View All
-            </Button>
+            <Link href={"/transactions"}>
+              <Button variant="outline" size="sm">
+                View All
+              </Button>
+            </Link>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
@@ -147,7 +150,7 @@ export default function Dashboard() {
                               {new Date(tx.date).toLocaleDateString()}
                             </td>
                             <td
-                              className={`p-4 align-middle text-right font-semibold ${tx.amount < 0 ? "text-destructive" : "text-primary"}`}
+                              className={`p-4 align-middle text-right font-semibold font-mono ${tx.amount < 0 ? "text-destructive" : "text-primary"}`}
                             >
                               {tx.amount < 0 ? "-" : "+"}$
                               {Math.abs(tx.amount).toLocaleString()}
@@ -193,21 +196,6 @@ export default function Dashboard() {
         </Card>
       </div>
     </div>
-  );
-}
-
-function StatCard({ title, value, sub, icon }: any) {
-  return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        {icon}
-      </CardHeader>
-      <CardContent>
-        <div className="text-2xl font-bold">{value}</div>
-        <p className="text-xs text-muted-foreground mt-1">{sub}</p>
-      </CardContent>
-    </Card>
   );
 }
 

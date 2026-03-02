@@ -5,6 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans);
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
   --color-card: hsl(var(--card));
@@ -98,6 +100,7 @@
   }
   body {
     background-color: hsl(var(--background));
+    font-family: var(--font-geist-sans);
     color: hsl(var(--foreground));
     font-feature-settings:
       "rlig" 1,

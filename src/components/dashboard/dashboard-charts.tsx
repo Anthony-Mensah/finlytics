@@ -138,8 +138,7 @@ export function SpendingPieChart({ data }: { data: any[] }) {
                   key={`cell-${index}`}
                   fill={entry.fill}
                   // This is the trick: use CSS for the hover "pop"
-                  className="transition-all duration-300 hover:opacity-80 outline-none cursor-pointer hover:scale-105 origin-center"
-                  style={{ transformOrigin: "center" }}
+                  className="outline-none cursor-pointer transition-opacity hover:opacity-80"
                 />
               ))}
               <Label
@@ -173,6 +172,21 @@ export function SpendingPieChart({ data }: { data: any[] }) {
                 }}
               />
             </Pie>
+            <Tooltip
+              contentStyle={{
+                backgroundColor: "hsl(var(--card))",
+                border: "1px solid hsl(var(--border))",
+                borderRadius: "var(--radius)",
+                boxShadow: "0 10px 15px -3px rgb(0 0 0 / 0.1)",
+              }}
+              itemStyle={{
+                color: "hsl(var(--foreground))",
+                fontSize: "12px",
+                fontWeight: "500",
+              }}
+              // This ensures the tooltip doesn't get cut off by the container
+              cursor={{ fill: "transparent" }}
+            />
           </PieChart>
         </ResponsiveContainer>
       </div>

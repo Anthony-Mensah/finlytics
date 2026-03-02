@@ -18,6 +18,7 @@ import {
 import { PaginationControls } from "@/components/pagination-controls";
 import { usePagination } from "@/hooks/use-pagination";
 import { TransactionRow } from "@/components/dashboard/transaction-row";
+import { cn } from "@/lib/utils";
 
 // Generate 100 items to make pagination meaningful
 const allTransactions = generateTransactions(100);
@@ -54,8 +55,8 @@ export default function TransactionsPage() {
           />
           <Input
             placeholder="Search merchants or categories..."
-            className="pl-9 bg-background/50 border-border/60 focus-visible:ring-primary"
             value={search}
+            className="pl-9"
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
@@ -64,16 +65,18 @@ export default function TransactionsPage() {
           className="w-full sm:w-auto"
           onValueChange={setStatusFilter}
         >
-          <TabsList className="grid w-full grid-cols-3 bg-muted/50">
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="income">Income</TabsTrigger>
-            <TabsTrigger value="expense">Expenses</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-3 bg-muted/50 p-1 rounded-xl border border-border/40">
+            {["all", "income", "expense"].map((tab) => (
+              <TabsTrigger key={tab} value={tab} className="capitalize">
+                {tab}
+              </TabsTrigger>
+            ))}
           </TabsList>
         </Tabs>
       </div>
 
       {/* Table Card */}
-      <Card className="bg-card border-border/40 overflow-hidden shadow-sm">
+      <Card className="bg-card border-border/40 overflow-hidden shadow-sm p-0">
         <CardContent className="p-0">
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left border-collapse">
