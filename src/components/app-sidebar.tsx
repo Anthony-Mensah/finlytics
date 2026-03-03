@@ -192,7 +192,7 @@ export function AppSidebar() {
                       <p className="text-xs text-muted-foreground mb-2">
                         View your financial summary
                       </p>
-                      <Link href={"/report"}>
+                      <Link href={"/report"} onClick={handleLinkClick}>
                         <Button size="sm" className="w-full text-xs h-7">
                           View Report
                         </Button>
@@ -236,7 +236,7 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
-                  side="right"
+                  side={isMobile ? "top" : "right"}
                   align="end"
                   className="w-56"
                   sideOffset={8}
